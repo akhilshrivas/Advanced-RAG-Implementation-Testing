@@ -2,7 +2,7 @@
 
 A production-ready RAG (Retrieval-Augmented Generation) system with AI Agent integration, hybrid search, and re-ranking capabilities.
 
-## 🎯 What This Builds
+## What This Builds
 
 This is an **AI Product Advisor** that demonstrates advanced RAG techniques used in production systems:
 
@@ -12,7 +12,7 @@ This is an **AI Product Advisor** that demonstrates advanced RAG techniques used
 - **Re-ranking**: Cross-encoder + MMR for better result ordering
 - **Filter Extraction**: Automatically extract price, category, brand filters
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 User Query
@@ -32,7 +32,7 @@ LLM (Generate + Explain)
 Final Answer
 ```
 
-## 📦 Installation
+## Installation
 
 ```bash
 # Install dependencies
@@ -42,7 +42,7 @@ pip install -e .
 pip install -e ".[dev]"
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Basic Usage
 
@@ -73,7 +73,7 @@ export OPENAI_API_KEY="your-key-here"
 python -m src.main "Best phone for photography under 50000" --use-llm-agent --verbose
 ```
 
-## 📖 CLI Options
+## CLI Options
 
 | Option | Description |
 |--------|-------------|
@@ -87,7 +87,7 @@ python -m src.main "Best phone for photography under 50000" --use-llm-agent --ve
 | `--verbose` | Show detailed output |
 | `--json` | Output as JSON |
 
-## 🧪 Example Queries
+## Example Queries
 
 Try these queries to see different capabilities:
 
@@ -108,7 +108,7 @@ python -m src.main "gaming laptops under 80000" --verbose
 python -m src.main "best phone for photography under 60000" --verbose
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 RAG/
@@ -134,7 +134,7 @@ RAG/
 └── pyproject.toml
 ```
 
-## 🔬 Key Components
+## Key Components
 
 ### 1. AI Agent (`agent.py`)
 
@@ -172,7 +172,7 @@ Orchestrates the complete flow:
 5. Re-ranks results
 6. Generates contextual answer
 
-## 🎓 Learning Outcomes
+## Learning Outcomes
 
 After building this, you'll understand:
 
@@ -182,7 +182,7 @@ After building this, you'll understand:
 4. **Agent-based Retrieval**: Letting LLM decide retrieval strategy
 5. **Production Patterns**: What real RAG systems look like
 
-## 🔧 Customization
+## Customization
 
 ### Change Embedding Model
 
@@ -212,13 +212,13 @@ python -m src.main "query" --no-rerank
 python -m src.main "query" --no-filters
 ```
 
-## 📊 Sample Output
+## Sample Output
 
 ```bash
 $ python -m src.main "Best laptops under 60000 for coding" --verbose
 
 ============================================================
-🤖 AGENT DECISION
+AGENT DECISION
 ============================================================
 Intent: recommendation
 Retrieval: hybrid (alpha=0.5)
@@ -228,7 +228,7 @@ Reasoning: Intent detected: recommendation. Retrieval: hybrid...
 Filters: {'price': {'max': 60000.0}, 'category': ['laptops', 'coding']}
 
 ============================================================
-📦 ANSWER
+ANSWER
 ============================================================
 **My Recommendations:**
 
@@ -238,7 +238,7 @@ Filters: {'price': {'max': 60000.0}, 'category': ['laptops', 'coding']}
 **Top Pick:** ASUS TUF Gaming A15
 
 ============================================================
-📊 RESULTS
+RESULTS
 ============================================================
 #1 | asus_tuf_a15 | score=0.892
    Product: ASUS TUF Gaming A15 Category: Laptops Brand: ASUS...
@@ -247,7 +247,7 @@ Filters: {'price': {'max': 60000.0}, 'category': ['laptops', 'coding']}
    Product: Acer Aspire 5 Category: Laptops Brand: Acer...
 ```
 
-## 🚀 Next Steps
+## Next Steps
 
 1. **Add Your Dataset**: Replace `data/products/` with your documents
 2. **Connect LLM**: Set `OPENAI_API_KEY` for LLM-based agent
@@ -255,7 +255,7 @@ Filters: {'price': {'max': 60000.0}, 'category': ['laptops', 'coding']}
 4. **Add Persistence**: Save/load FAISS index
 5. **Deploy**: Containerize with Docker
 
-## 📝 Interview Talking Points
+## Interview Talking Points
 
 This project demonstrates:
 
@@ -265,7 +265,7 @@ This project demonstrates:
 - **Agent Systems**: LLM-driven retrieval decisions
 - **Production Patterns**: Modular, extensible architecture
 
-## 🔗 Resources
+## Resources
 
 - [LangChain Documentation](https://python.langchain.com/)
 - [FAISS Documentation](https://faiss.ai/)
