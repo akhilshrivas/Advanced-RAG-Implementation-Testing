@@ -1,0 +1,29 @@
+[project]
+name = "rag-learning-project"
+version = "0.1.0"
+description = "Advanced RAG + AI Agent Integration project with hybrid search, re-ranking, and agent-based retrieval."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0",
+    "openai>=1.0",
+    "langchain>=0.1.0",
+    "langchain-openai>=0.0.5",
+    "langchain-community>=0.0.10",
+    "faiss-cpu>=1.7.4",
+    "sentence-transformers>=2.2.0",
+    "rank-bm25>=0.2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

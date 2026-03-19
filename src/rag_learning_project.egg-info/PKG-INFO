@@ -1,0 +1,101 @@
+Metadata-Version: 2.4
+Name: rag-learning-project
+Version: 0.1.0
+Summary: Advanced RAG + AI Agent Integration project with hybrid search, re-ranking, and agent-based retrieval.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=2.0
+Requires-Dist: openai>=1.0
+Requires-Dist: langchain>=0.1.0
+Requires-Dist: langchain-openai>=0.0.5
+Requires-Dist: langchain-community>=0.0.10
+Requires-Dist: faiss-cpu>=1.7.4
+Requires-Dist: sentence-transformers>=2.2.0
+Requires-Dist: rank-bm25>=0.2.2
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.21; extra == "dev"
+
+# Learn RAG by Building It
+
+This project teaches Retrieval-Augmented Generation (RAG) by implementing a small pipeline from scratch.
+
+If you prefer learning interactively, use the notebook at `notebooks/rag_workshop.ipynb`.
+
+## What You Will Learn
+
+RAG has four moving parts:
+
+1. Documents: the knowledge source you want the system to use.
+2. Chunking: splitting large documents into smaller searchable pieces.
+3. Retrieval: finding the most relevant chunks for a question.
+4. Generation: answering using only the retrieved context.
+
+This project keeps those steps visible instead of hiding them behind a framework.
+
+## Project Structure
+
+```text
+data/docs/             Sample documents that form the knowledge base
+src/rag/chunking.py    Splits documents into chunks
+src/rag/indexer.py     Builds a simple searchable index
+src/rag/retriever.py   Scores chunks against a question
+src/rag/generator.py   Produces an answer from retrieved context
+src/rag/pipeline.py    Connects all stages
+src/main.py            CLI entry point
+```
+
+## How This Project Maps to Real RAG Systems
+
+- This project uses a simple TF-IDF-style retriever implemented locally.
+- Production RAG often replaces this with embeddings plus a vector database.
+- This project uses extractive answer generation instead of an external LLM.
+- Production RAG usually sends the retrieved context to an LLM with a prompt.
+
+The learning path is:
+
+1. Understand the data flow.
+2. Observe what retrieval quality means.
+3. Swap individual parts later without changing the pipeline shape.
+
+## Run It
+
+```bash
+python -m src.main "What is chunking in RAG?"
+```
+
+Try another query:
+
+```bash
+python -m src.main "Why does retrieval help reduce hallucinations?"
+```
+
+## What Happens Internally
+
+1. Markdown files in `data/docs/` are loaded.
+2. Each file is split into overlapping chunks.
+3. Each chunk is tokenized and indexed.
+4. Your question is tokenized.
+5. The retriever scores chunks by lexical relevance.
+6. The top chunks become the context.
+7. The generator forms a grounded answer from that context.
+
+## Suggested Learning Exercises
+
+1. Change `chunk_size` and see how retrieval quality changes.
+2. Add your own document to `data/docs/`.
+3. Print the top 10 chunks instead of the top 3.
+4. Replace the generator with an API-backed LLM later.
+5. Replace the retriever with embeddings and compare results.
+
+## Key RAG Idea
+
+RAG is not "an LLM with files attached."
+
+It is a pipeline:
+
+```text
+User question -> Retrieve relevant knowledge -> Give that knowledge to the generator -> Produce answer
+```
+
+If retrieval is weak, the final answer will usually be weak even if the generator is strong.
